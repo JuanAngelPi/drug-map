@@ -52,7 +52,7 @@ pop_long = states_all %>%
   pivot_longer(-area, names_to = "Year", names_prefix = "est_", values_to = "Population") %>%
   mutate(Year = as.integer(Year))
 
-df = read.csv("C:/Users/Juan Ángel Pérez/Desktop/Drug Map/VSRR_Provisional_Drug_Overdose_Death_Counts.csv") %>%
+df = read.csv("VSRR_Provisional_Drug_Overdose_Death_Counts.csv") %>%
   filter(Year %in% 2015:2025) %>%
   left_join(pop_long, by = c("State.Name" = "area", "Year" = "Year"))
 
